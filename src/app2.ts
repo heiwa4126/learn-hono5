@@ -10,23 +10,23 @@ const ParamsSchema = z.object({
 		.openapi({
 			param: {
 				name: "id",
-				in: "path",
+				in: "path"
 			},
-			example: "1212121",
-		}),
+			example: "1212121"
+		})
 });
 
 const UserSchema = z
 	.object({
 		id: z.string().openapi({
-			example: "123",
+			example: "123"
 		}),
 		name: z.string().openapi({
-			example: "John Doe",
+			example: "John Doe"
 		}),
 		age: z.number().openapi({
-			example: 42,
-		}),
+			example: 42
+		})
 	})
 	.openapi("User");
 
@@ -34,26 +34,26 @@ const route = createRoute({
 	method: "get",
 	path: "/users/{id}",
 	request: {
-		params: ParamsSchema,
+		params: ParamsSchema
 	},
 	responses: {
 		200: {
 			content: {
 				"application/json": {
-					schema: UserSchema,
-				},
+					schema: UserSchema
+				}
 			},
-			description: "Retrieve the user",
+			description: "Retrieve the user"
 		},
 		400: {
 			content: {
 				"application/json": {
-					schema: ErrorSchema,
-				},
+					schema: ErrorSchema
+				}
 			},
-			description: "Returns an error",
-		},
-	},
+			description: "Returns an error"
+		}
+	}
 });
 
 app.openapi(
@@ -64,9 +64,9 @@ app.openapi(
 			{
 				id,
 				age: 20,
-				name: "Ultra-man",
+				name: "Ultra-man"
 			},
-			200,
+			200
 		);
 	},
 	// Hook
@@ -75,10 +75,10 @@ app.openapi(
 			return c.json(
 				{
 					code: 400,
-					message: "Validation Error",
+					message: "Validation Error"
 				},
-				400,
+				400
 			);
 		}
-	},
+	}
 );

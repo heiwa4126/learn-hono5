@@ -24,7 +24,8 @@
 		"author": "tsx scripts/postAuthor.ts",
 		"author:wrong": "tsx scripts/postAuthorWrong1.ts",
 		"users": "tsx scripts/getUsers.ts",
-		"users:wrong": "tsx scripts/getUsersWrong1.ts"
+		"users:wrong": "tsx scripts/getUsersWrong1.ts",
+		"lint-tsc": "tsc --noEmit"
 	},
 	"dependencies": {
 		"@hono/node-server": "^2.1.11",

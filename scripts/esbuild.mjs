@@ -9,7 +9,7 @@ esbuild
 		format: "esm",
 		minify: true,
 		treeShaking: true,
-		drop: ["debugger"],
+		drop: ["debugger"]
 	})
 	.then(() => {
 		console.log("Build completed successfully!");

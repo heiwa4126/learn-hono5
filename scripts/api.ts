@@ -7,10 +7,10 @@ export async function postAuthor(data: object) {
 		const response = await fetch(url, {
 			method: "POST",
 			headers: {
-				"Content-Type": "application/json",
+				"Content-Type": "application/json"
 				// "Custom-Header": "CustomValue", // 任意のカスタムヘッダ
 			},
-			body: JSON.stringify(data),
+			body: JSON.stringify(data)
 		});
 
 		// レスポンスヘッダの表示
@@ -34,7 +34,7 @@ export async function getUsers(id: string) {
 
 	try {
 		const response = await fetch(url, {
-			method: "GET",
+			method: "GET"
 		});
 
 		// レスポンスヘッダの表示

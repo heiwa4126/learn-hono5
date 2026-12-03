@@ -6,16 +6,16 @@ export const app = new OpenAPIHono();
 
 const RequestSchema = z.object({
 	name: z.string().min(3).max(150).openapi({
-		example: "Naoki",
+		example: "Naoki"
 	}),
 	age: z.number().min(0).max(150).openapi({
-		example: 35,
-	}),
+		example: 35
+	})
 });
 
 const ResponseSchema = z.object({
 	success: z.boolean(),
-	message: z.string(),
+	message: z.string()
 });
 type Response = z.infer<typeof ResponseSchema>;
 
@@ -26,29 +26,29 @@ const route = createRoute({
 		body: {
 			content: {
 				"application/json": {
-					schema: RequestSchema, // ここの書き方がややこしい
-				},
-			},
-		},
+					schema: RequestSchema // ここの書き方がややこしい
+				}
+			}
+		}
 	},
 	responses: {
 		200: {
 			content: {
 				"application/json": {
-					schema: ResponseSchema,
-				},
+					schema: ResponseSchema
+				}
 			},
-			description: "Retrieve result",
+			description: "Retrieve result"
 		},
 		400: {
 			content: {
 				"application/json": {
-					schema: ErrorSchema,
-				},
+					schema: ErrorSchema
+				}
 			},
-			description: "Returns an error",
-		},
-	},
+			description: "Returns an error"
+		}
+	}
 });
 
 app.openapi(
@@ -57,7 +57,7 @@ app.openapi(
 		const data = c.req.valid("json");
 		const res: Response = {
 			success: true,
-			message: `${data.name} is ${data.age}`,
+			message: `${data.name} is ${data.age}`
 		};
 		return c.json(res, 200);
 	},
@@ -66,5 +66,5 @@ app.openapi(
 		if (!result.success) {
 			return c.json({ code: 400, message: "Validation Error" }, 400);
 		}
-	},
+	}
 );
